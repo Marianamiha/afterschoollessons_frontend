@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After School Activities</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+    <header>
+        <h1><i class="fa-solid fa-school"></i> {{ sitename }}</h1>
+        <!--  the cart button is disabled until something is added to the cart -->
+        <button class="cart-btn" v-on:click="toggleCart" v-bind:disabled="cartCount == 0">
+            <i class="fa-solid fa-cartshopping"></i>
+            <span v-if="showLessons">Cart ({{ cartCount }})</span>
+            <span v-else> Back to lessons</span>
+        </button>
+    </header>
+
+    <p class="message" v-if="orderMessage">{{ orderMessage }}</p>
+
+    <!-- lessons page -->
+     <div v-if="showLessons">
+        <div class="sort-bar">
+            Sort by:
+            <select v-model="sortAttribute">
+                <option value="topic">Subject</option>
+                <option value="location">Location</option>
+                <option value="price">Price</option>
+                <option value="space">Spaces</option>
+                </select>
+                <input type="radio" id="asc" value="ascending" v-model="sortOrder">
+                <label for="asc">Ascending</label>
+                <input type="radio" id="desc" value="descending" v-model="sortOrder">
+                <label for="desc">Descending</label>
+        </div>
+
+        <div class="lessons">
+            <div class="lesson" v-for="lesson in sortedLessons" v-bind:key="lesson._id"
+                <img v-bind:src="imageUrl(lesson)" v-bind:alt="lesson.topic">
+                <div class="lesson-info">
+                    <h2><i class="fa-solid" v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
+                    <p>Location: {{ lesson.location }}</p>
+                    <p>Price: £{{ lesson.price }}</p>
+                    <p>Spaces: {{lesson.space }}</p>
+                    <button class="add-btn" v-on:click="addToCart(lesson)" v-bind:disabled="!canAddToCart(lesson)">
+                        Add to Cart
+                        </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  cart and checkout page -->
+    <div v-else>
+        <h2>Shopping cart</h2>
+        <div class="cart-item" v-for="(lesson, index) in cart">
+            <i class="fa-solid" v-bind:class="lesson.icon>"></i>
+            <span>{{ lesson.topic }} - {{ lesson.location }} - £{{ lesson.price }}</span>
+            <button class="remove-btn" v-on:click="removeFromCart(index)">Remove</button>
+        </div>
+
+        <div class="checkout">
+            <h2>Checkout</h2>
+            <p>Name: <input type="text" v-model="name"></p>
+            <p class="error" v-if="name != '' && !validName">Name must be letters only</p>
+            <p>Phone: <input type="text" v-model="phone"></p>
+            <p class="error" v-if="phone != '' && !validPhone">Phone must be numbers only</p>
+            <button class="checkout-btn" v-on:click="checkout" v-bind:disabled="!validName || !validPhone">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+</div>
+<script src="app.js></script>
+</body>
+</html>
