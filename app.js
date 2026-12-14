@@ -35,7 +35,7 @@ computed: {
                 return order == "ascending" ? 1 : -1
             }
             if (a[attribute] < b[attribute]) {
-                return order == "ascending" ? 1 : -1;
+                return order == "ascending" ? -1 : 1;
             }
             return 0;
         });
