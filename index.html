@@ -59,7 +59,7 @@
     <div v-else>
         <h2>Shopping cart</h2>
         <div class="cart-item" v-for="(lesson, index) in cart">
-            <i class="fa-solid" v-bind:class="lesson.icon>"></i>
+            <i class="fa-solid" v-bind:class="lesson.icon"></i>
             <span>{{ lesson.topic }} - {{ lesson.location }} - £{{ lesson.price }}</span>
             <button class="remove-btn" v-on:click="removeFromCart(index)">Remove</button>
         </div>
