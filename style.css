@@ -92,3 +92,9 @@ button:disabled {
 .error {
     color: red;
 }
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #666666;
+}
