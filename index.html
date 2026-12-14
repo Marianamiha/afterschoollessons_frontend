@@ -15,7 +15,7 @@
         <h1><i class="fa-solid fa-school"></i> {{ sitename }}</h1>
         <!--  the cart button is disabled until something is added to the cart -->
         <button class="cart-btn" v-on:click="toggleCart" v-bind:disabled="cartCount == 0">
-            <i class="fa-solid fa-cartshopping"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
             <span v-if="showLessons">Cart ({{ cartCount }})</span>
             <span v-else> Back to lessons</span>
         </button>
@@ -40,7 +40,7 @@
         </div>
 
         <div class="lessons">
-            <div class="lesson" v-for="lesson in sortedLessons" v-bind:key="lesson._id"
+            <div class="lesson" v-for="lesson in sortedLessons" v-bind:key="lesson._id">
                 <img v-bind:src="imageUrl(lesson)" v-bind:alt="lesson.topic">
                 <div class="lesson-info">
                     <h2><i class="fa-solid" v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
@@ -77,6 +77,6 @@
     </div>
 
 </div>
-<script src="app.js></script>
+<script src="app.js"></script>
 </body>
 </html>
