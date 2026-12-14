@@ -101,7 +101,7 @@ methods: {
             if (found) {
                 found.spaces = found.spaces + 1;
              } else {
-                lessonsOrdered.push({ lessonID: lesson.id, topic: lesson.topic, spaces: 1 });
+                lessonsOrdered.push({ lessonID: lesson._id, topic: lesson.topic, spaces: 1 });
         }
     }
 
